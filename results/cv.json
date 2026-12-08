@@ -1,0 +1,11 @@
+{
+  "folds": 10,
+  "kendall_tau_fold_vs_full": {
+    "mean": 0.7857142857142858,
+    "min": 0.6428571428571429
+  },
+  "spearman_oof_vs_in_sample_stage": 0.9725955608806541,
+  "exact_agreement_oof_vs_in_sample": 0.8566989925619056,
+  "spearman_oof_stage_vs_age": 0.23259173446828965,
+  "spearman_oof_stage_vs_cdc_aap": 0.7786375577754384
+}

@@ -1,0 +1,14 @@
+{
+  "title": "perioebm: event-based modelling of periodontal disease progression from cross-sectional charts",
+  "description": "Open, tested Python package (MIT) implementing the Gaussian-mixture event-based model (greedy maximum-likelihood sequence, MCMC, bootstrap, staging) with periodontal biomarkers by tooth region (interdental CAL and PD) and the CDC/AAP case definition. Applied to public NHANES 2009-2014 data following the multi-study design of Wijeratne et al. (Front Big Data 2021): pooled and per-cycle sequences, cross-cycle staging, cross-validation, stage associations, sensitivity analyses and a simulation study. Independent code; not affiliated with or endorsed by the authors of the source paper. Research and education use only; not a medical device.",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Boustani Hezarani, Hossein", "orcid": "0009-0007-8481-0498", "affiliation": "Decadentry"}
+  ],
+  "keywords": ["event-based model", "disease progression modelling", "periodontitis", "NHANES", "staging", "reproducibility"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.3389/fdata.2021.662200", "relation": "isDerivedFrom", "scheme": "doi", "resource_type": "publication-article"},
+    {"identifier": "10.1162/imag_a_00010", "relation": "references", "scheme": "doi", "resource_type": "publication-article"}
+  ]
+}

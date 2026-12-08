@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perioebm"
+version = "1.0.0"
+description = "Event-based modelling of periodontal disease progression from cross-sectional full-mouth charts (open Python, NHANES 2009-2014 example)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Hossein Boustani Hezarani"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "pandas>=1.5", "scipy>=1.9"]
+keywords = ["event-based model", "disease progression", "periodontitis", "NHANES", "staging", "dentistry"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+experiments = ["matplotlib>=3.6"]
+
+[project.scripts]
+perioebm = "perioebm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

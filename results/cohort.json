@@ -1,0 +1,148 @@
+{
+  "flow": [
+    {
+      "cycle": "2009-2010",
+      "participants": 10537,
+      "age_30_plus": 5177,
+      "dentition_exam_done": 4126,
+      "periodontal_exam_not_excluded": 4126,
+      "excluded_charting_refusal": 56,
+      "excluded_edentulous_or_fewer_than_2_teeth_with_cal": 346,
+      "analytic": 3724
+    },
+    {
+      "cycle": "2011-2012",
+      "participants": 9756,
+      "age_30_plus": 4566,
+      "dentition_exam_done": 4035,
+      "periodontal_exam_not_excluded": 3764,
+      "excluded_charting_refusal": 108,
+      "excluded_edentulous_or_fewer_than_2_teeth_with_cal": 359,
+      "analytic": 3297
+    },
+    {
+      "cycle": "2013-2014",
+      "participants": 10175,
+      "age_30_plus": 4813,
+      "dentition_exam_done": 4313,
+      "periodontal_exam_not_excluded": 4056,
+      "excluded_charting_refusal": 89,
+      "excluded_edentulous_or_fewer_than_2_teeth_with_cal": 367,
+      "analytic": 3600
+    }
+  ],
+  "n_analytic": 10621,
+  "cdc_aap_counts": {
+    "none": 5179,
+    "mild": 487,
+    "moderate": 3768,
+    "severe": 1187
+  },
+  "controls": "CDC/AAP no periodontitis",
+  "patients": "CDC/AAP moderate or severe",
+  "n_controls": 5179,
+  "n_patients": 4955,
+  "n_mild_staged_only": 487,
+  "missing_fraction": {
+    "cal_upper_molar": 0.1144,
+    "cal_upper_premolar": 0.0956,
+    "cal_upper_anterior": 0.067,
+    "cal_lower_molar": 0.1412,
+    "cal_lower_premolar": 0.0251,
+    "cal_lower_anterior": 0.0103,
+    "pd_molar": 0.0697,
+    "pd_nonmolar": 0.0003,
+    "missing_teeth": 0.0
+  },
+  "age_mean_sd": {
+    "controls": [
+      48.111025294458386,
+      13.553729541477644
+    ],
+    "patients": [
+      56.54006054490414,
+      13.756745311987613
+    ]
+  },
+  "by_cycle": {
+    "2009-2010": {
+      "n": 3724,
+      "cdc_aap_counts": {
+        "none": 1642,
+        "mild": 352,
+        "moderate": 1297,
+        "severe": 433
+      },
+      "mean_site_pd_mm": 1.641,
+      "mean_site_cal_mm": 1.546
+    },
+    "2011-2012": {
+      "n": 3297,
+      "cdc_aap_counts": {
+        "none": 1514,
+        "mild": 99,
+        "moderate": 1245,
+        "severe": 439
+      },
+      "mean_site_pd_mm": 1.478,
+      "mean_site_cal_mm": 1.789
+    },
+    "2013-2014": {
+      "n": 3600,
+      "cdc_aap_counts": {
+        "none": 2023,
+        "mild": 36,
+        "moderate": 1226,
+        "severe": 315
+      },
+      "mean_site_pd_mm": 1.365,
+      "mean_site_cal_mm": 1.67
+    }
+  },
+  "biomarker_means_by_cdc_aap": {
+    "none": {
+      "cal_upper_molar": 1.512,
+      "cal_upper_premolar": 1.302,
+      "cal_upper_anterior": 0.999,
+      "cal_lower_molar": 1.536,
+      "cal_lower_premolar": 1.262,
+      "cal_lower_anterior": 0.94,
+      "pd_molar": 1.685,
+      "pd_nonmolar": 1.249,
+      "missing_teeth": 3.237
+    },
+    "mild": {
+      "cal_upper_molar": 1.659,
+      "cal_upper_premolar": 1.311,
+      "cal_upper_anterior": 1.04,
+      "cal_lower_molar": 1.679,
+      "cal_lower_premolar": 1.3,
+      "cal_lower_anterior": 1.059,
+      "pd_molar": 2.362,
+      "pd_nonmolar": 1.808,
+      "missing_teeth": 2.764
+    },
+    "moderate": {
+      "cal_upper_molar": 2.712,
+      "cal_upper_premolar": 2.116,
+      "cal_upper_anterior": 1.757,
+      "cal_lower_molar": 2.624,
+      "cal_lower_premolar": 2.309,
+      "cal_lower_anterior": 2.132,
+      "pd_molar": 2.262,
+      "pd_nonmolar": 1.835,
+      "missing_teeth": 6.76
+    },
+    "severe": {
+      "cal_upper_molar": 4.579,
+      "cal_upper_premolar": 3.442,
+      "cal_upper_anterior": 3.247,
+      "cal_lower_molar": 4.224,
+      "cal_lower_premolar": 3.664,
+      "cal_lower_anterior": 3.845,
+      "pd_molar": 3.258,
+      "pd_nonmolar": 2.802,
+      "missing_teeth": 7.736
+    }
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "sequence": [
+    "pd_molar",
+    "cal_upper_molar",
+    "cal_lower_molar",
+    "cal_lower_premolar",
+    "cal_lower_anterior",
+    "pd_nonmolar",
+    "cal_upper_premolar",
+    "cal_upper_anterior"
+  ],
+  "loglik": -86233.23669190332,
+  "fix_normal": true,
+  "mixtures": {
+    "cal_upper_molar": {
+      "mu_normal": 1.5120273856122912,
+      "sd_normal": 0.5107467663896613,
+      "mu_abnormal": 3.276273918553497,
+      "sd_abnormal": 1.539067954643519,
+      "weight_abnormal": 0.3968929119038191,
+      "direction": 1
+    },
+    "cal_upper_premolar": {
+      "mu_normal": 1.302354492331439,
+      "sd_normal": 0.4519078660450659,
+      "mu_abnormal": 2.6545711673415227,
+      "sd_abnormal": 1.2771603365786433,
+      "weight_abnormal": 0.3468784626877273,
+      "direction": 1
+    },
+    "cal_upper_anterior": {
+      "mu_normal": 0.9991943605648369,
+      "sd_normal": 0.4501244829722738,
+      "mu_abnormal": 2.5344418202071113,
+      "sd_abnormal": 1.4472955660678122,
+      "weight_abnormal": 0.3028654053781445,
+      "direction": 1
+    },
+    "cal_lower_molar": {
+      "mu_normal": 1.5357905121557267,
+      "sd_normal": 0.47285436427785593,
+      "mu_abnormal": 3.077051761898316,
+      "sd_abnormal": 1.3902341218143626,
+      "weight_abnormal": 0.40535281824192204,
+      "direction": 1
+    },
+    "cal_lower_premolar": {
+      "mu_normal": 1.2620005191156771,
+      "sd_normal": 0.457720519490659,
+      "mu_abnormal": 2.8138203635728045,
+      "sd_abnormal": 1.3809993509977958,
+      "weight_abnormal": 0.3971734717885149,
+      "direction": 1
+    },
+    "cal_lower_anterior": {
+      "mu_normal": 0.940408392216046,
+      "sd_normal": 0.4936893851913059,
+      "mu_abnormal": 2.8534986604104193,
+      "sd_abnormal": 1.5789271219136387,
+      "weight_abnormal": 0.379989808977965,
+      "direction": 1
+    },
+    "pd_molar": {
+      "mu_normal": 1.6850131308297667,
+      "sd_normal": 0.36820517013946036,
+      "mu_abnormal": 2.6672719884344915,
+      "sd_abnormal": 0.8587995373190049,
+      "weight_abnormal": 0.3694638134178534,
+      "direction": 1
+    },
+    "pd_nonmolar": {
+      "mu_normal": 1.249438865685491,
+      "sd_normal": 0.36492880036458136,
+      "mu_abnormal": 2.1414349937072608,
+      "sd_abnormal": 0.795561331551291,
+      "weight_abnormal": 0.4158835850459318,
+      "direction": 1
+    }
+  },
+  "biomarkers": [
+    "cal_upper_molar",
+    "cal_upper_premolar",
+    "cal_upper_anterior",
+    "cal_lower_molar",
+    "cal_lower_premolar",
+    "cal_lower_anterior",
+    "pd_molar",
+    "pd_nonmolar"
+  ],
+  "mcmc": {
+    "iterations": 30000,
+    "burn_in": 5000,
+    "thin": 10,
+    "samples": 2500,
+    "proposal": "random pairwise swaps, Metropolis",
+    "accepted_proposals": 0,
+    "share_of_samples_equal_to_ml_sequence": 1.0,
+    "most_frequent_sequence": [
+      "pd_molar",
+      "cal_upper_molar",
+      "cal_lower_molar",
+      "cal_lower_premolar",
+      "cal_lower_anterior",
+      "pd_nonmolar",
+      "cal_upper_premolar",
+      "cal_upper_anterior"
+    ],
+    "positional_variance": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "stage_counts": [
+    5289,
+    602,
+    356,
+    295,
+    284,
+    361,
+    647,
+    479,
+    2308
+  ],
+  "stage_counts_by_cdc_aap": {
+    "none": [
+      4512,
+      250,
+      65,
+      45,
+      79,
+      42,
+      60,
+      24,
+      102
+    ],
+    "mild": [
+      185,
+      218,
+      14,
+      8,
+      4,
+      0,
+      34,
+      10,
+      14
+    ],
+    "moderate": [
+      592,
+      133,
+      258,
+      218,
+      196,
+      304,
+      430,
+      358,
+      1279
+    ],
+    "severe": [
+      0,
+      1,
+      19,
+      24,
+      5,
+      15,
+      123,
+      87,
+      913
+    ]
+  },
+  "spearman_stage_age": {
+    "rho": 0.22809675985821193,
+    "p": 2.1157582580591557e-125
+  },
+  "spearman_stage_cdc_aap_all_levels": {
+    "rho": 0.7789101100477692,
+    "p": 0.0
+  },
+  "spearman_stage_missing_teeth_not_used_in_fit": {
+    "rho": 0.37447678812668983,
+    "p": 0.0
+  },
+  "mild_mean_expected_stage": 1.7107237332099006,
+  "mean_expected_stage_by_cdc_aap": {
+    "none": 0.8670130500159169,
+    "mild": 1.7107237332099006,
+    "moderate": 5.197428323063571,
+    "severe": 7.518218430521937
+  },
+  "age_note": "NHANES top-codes age at 80 years",
+  "expected_stage_regression": {
+    "n": 10610,
+    "model": "OLS expected stage ~ age/10 + male + current smoker + diabetes",
+    "intercept_at_age_50": 2.0754880297218903,
+    "coefficients": {
+      "age_per_10y": {
+        "estimate": 0.6040258944892603,
+        "ci95": [
+          0.566088298895045,
+          0.640930004039551
+        ]
+      },
+      "male": {
+        "estimate": 1.0797622014765937,
+        "ci95": [
+          0.9649373373479568,
+          1.181463537099619
+        ]
+      },
+      "current_smoker": {
+        "estimate": 1.954821659256873,
+        "ci95": [
+          1.8014747842581897,
+          2.1232395269527933
+        ]
+      },
+      "diabetes": {
+        "estimate": 0.7597012043989769,
+        "ci95": [
+          0.5777743747992538,
+          0.9302039167674518
+        ]
+      }
+    },
+    "ci": "percentile bootstrap over persons, 500 resamples (not survey-design based)"
+  },
+  "expected_stage_by_age_band_and_smoking": {
+    "30-39": {
+      "never_or_former": {
+        "n": 1937,
+        "mean_expected_stage": 1.796757634641814
+      },
+      "current": {
+        "n": 606,
+        "mean_expected_stage": 3.0738950804122966
+      }
+    },
+    "40-49": {
+      "never_or_former": {
+        "n": 1935,
+        "mean_expected_stage": 2.1623792443298298
+      },
+      "current": {
+        "n": 557,
+        "mean_expected_stage": 4.384676261517399
+      }
+    },
+    "50-59": {
+      "never_or_former": {
+        "n": 1709,
+        "mean_expected_stage": 3.059582643200489
+      },
+      "current": {
+        "n": 463,
+        "mean_expected_stage": 5.6372473809400026
+      }
+    },
+    "60-69": {
+      "never_or_former": {
+        "n": 1628,
+        "mean_expected_stage": 3.6545845867611275
+      },
+      "current": {
+        "n": 298,
+        "mean_expected_stage": 5.955312119796824
+      }
+    },
+    "70-80": {
+      "never_or_former": {
+        "n": 1419,
+        "mean_expected_stage": 4.149228262534499
+      },
+      "current": {
+        "n": 64,
+        "mean_expected_stage": 6.08250467413786
+      }
+    }
+  }
+}

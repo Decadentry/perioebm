@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the original paper below."
+title: "perioebm: event-based modelling of periodontal disease progression from cross-sectional charts"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Decadentry/perioebm"
+authors:
+  - family-names: "Boustani Hezarani"
+    given-names: "Hossein"
+    orcid: "https://orcid.org/0009-0007-8481-0498"
+    affiliation: "Decadentry"
+keywords:
+  - event-based model
+  - disease progression modelling
+  - periodontitis
+  - NHANES
+  - staging
+references:
+  - type: article
+    title: "A Multi-Study Model-Based Evaluation of the Sequence of Imaging and Clinical Biomarker Changes in Huntington's Disease"
+    authors:
+      - family-names: "Wijeratne"
+        given-names: "P A"
+      - family-names: "Johnson"
+        given-names: "E B"
+      - family-names: "Gregory"
+        given-names: "S"
+      - family-names: "Georgiou-Karistianis"
+        given-names: "N"
+      - family-names: "Paulsen"
+        given-names: "J S"
+      - family-names: "Scahill"
+        given-names: "R I"
+      - family-names: "Tabrizi"
+        given-names: "S J"
+      - family-names: "Alexander"
+        given-names: "D C"
+    journal: "Frontiers in Big Data"
+    volume: 4
+    start: 662200
+    year: 2021
+    doi: "10.3389/fdata.2021.662200"

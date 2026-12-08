@@ -1,0 +1,83 @@
+{
+  "plus_log_missing_teeth": {
+    "sequence": [
+      "pd_nonmolar",
+      "pd_molar",
+      "cal_upper_molar",
+      "cal_lower_molar",
+      "cal_lower_premolar",
+      "cal_lower_anterior",
+      "cal_upper_premolar",
+      "cal_upper_anterior",
+      "missing_teeth"
+    ],
+    "kendall_tau_periodontal_events_to_primary": 0.6428571428571429
+  },
+  "patients_severe_only": {
+    "n_patients": 1187,
+    "sequence": [
+      "pd_molar",
+      "cal_lower_molar",
+      "cal_upper_molar",
+      "cal_lower_premolar",
+      "cal_lower_anterior",
+      "pd_nonmolar",
+      "cal_upper_anterior",
+      "cal_upper_premolar"
+    ],
+    "kendall_tau_to_primary": 0.8571428571428571
+  },
+  "nonsmokers_without_diabetes": {
+    "n_controls": 4141,
+    "n_patients": 2988,
+    "sequence": [
+      "pd_nonmolar",
+      "pd_molar",
+      "cal_upper_molar",
+      "cal_lower_molar",
+      "cal_lower_premolar",
+      "cal_lower_anterior",
+      "cal_upper_premolar",
+      "cal_upper_anterior"
+    ],
+    "kendall_tau_to_primary": 0.6428571428571429
+  },
+  "controls_under_50": {
+    "n_controls": 3100,
+    "sequence": [
+      "cal_upper_molar",
+      "cal_lower_molar",
+      "cal_lower_premolar",
+      "cal_lower_anterior",
+      "cal_upper_premolar",
+      "cal_upper_anterior",
+      "pd_nonmolar",
+      "pd_molar"
+    ],
+    "kendall_tau_to_primary": 0.35714285714285715
+  },
+  "cal_regions_only": {
+    "sequence": [
+      "cal_upper_molar",
+      "cal_lower_molar",
+      "cal_lower_premolar",
+      "cal_lower_anterior",
+      "cal_upper_premolar",
+      "cal_upper_anterior"
+    ],
+    "kendall_tau_to_primary_cal_events": 1.0
+  },
+  "free_em_mixtures": {
+    "sequence": [
+      "pd_molar",
+      "cal_lower_molar",
+      "cal_upper_molar",
+      "cal_lower_anterior",
+      "cal_lower_premolar",
+      "pd_nonmolar",
+      "cal_upper_premolar",
+      "cal_upper_anterior"
+    ],
+    "kendall_tau_to_primary": 0.8571428571428571
+  }
+}

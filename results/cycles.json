@@ -1,0 +1,72 @@
+{
+  "per_cycle": {
+    "2009-2010": {
+      "n_controls": 1642,
+      "n_patients": 1730,
+      "sequence": [
+        "cal_upper_molar",
+        "cal_lower_molar",
+        "cal_lower_premolar",
+        "cal_lower_anterior",
+        "cal_upper_premolar",
+        "cal_upper_anterior",
+        "pd_nonmolar",
+        "pd_molar"
+      ],
+      "kendall_tau_to_pooled": 0.35714285714285715
+    },
+    "2011-2012": {
+      "n_controls": 1514,
+      "n_patients": 1684,
+      "sequence": [
+        "pd_molar",
+        "cal_lower_molar",
+        "cal_upper_molar",
+        "cal_lower_premolar",
+        "cal_lower_anterior",
+        "pd_nonmolar",
+        "cal_upper_premolar",
+        "cal_upper_anterior"
+      ],
+      "kendall_tau_to_pooled": 0.9285714285714286
+    },
+    "2013-2014": {
+      "n_controls": 2023,
+      "n_patients": 1541,
+      "sequence": [
+        "pd_molar",
+        "cal_upper_molar",
+        "cal_lower_molar",
+        "cal_lower_premolar",
+        "cal_lower_anterior",
+        "pd_nonmolar",
+        "cal_upper_anterior",
+        "cal_upper_premolar"
+      ],
+      "kendall_tau_to_pooled": 0.9285714285714286
+    }
+  },
+  "pairwise_kendall_tau": {
+    "2009-2010 vs 2011-2012": 0.2857142857142857,
+    "2009-2010 vs 2013-2014": 0.2857142857142857,
+    "2011-2012 vs 2013-2014": 0.8571428571428571
+  },
+  "cross_cycle_staging": {
+    "train": "2009-2012",
+    "test": "2013-2014",
+    "train_sequence": [
+      "cal_lower_molar",
+      "cal_upper_molar",
+      "cal_upper_premolar",
+      "cal_lower_premolar",
+      "cal_lower_anterior",
+      "cal_upper_anterior",
+      "pd_nonmolar",
+      "pd_molar"
+    ],
+    "spearman_test_stage_cross_vs_own_fit": 0.8926172209836146,
+    "exact_stage_agreement": 0.6683333333333333,
+    "within_one_stage": 0.8380555555555556,
+    "spearman_cross_stage_vs_cdc_aap": 0.7884962882544865
+  }
+}
