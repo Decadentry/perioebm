@@ -1,0 +1,78 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\parskip}{3pt}
+\title{\textbf{perioebm: event-based modelling of periodontal disease progression from cross-sectional full-mouth charts}\\[2pt]\large Technical note, version 1.0.0}
+\author{Hossein Boustani Hezarani\\ \small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Event-based models (EBMs) infer the order in which biomarkers become abnormal from cross-sectional data and assign each person a disease stage \citep{fonteijn2012,young2014}. Wijeratne et al.\ fitted Gaussian-mixture EBMs separately in three Huntington's disease studies and compared the sequences across studies \citep{wijeratne2021}. We describe \texttt{perioebm}, an independent, tested Python package (MIT) that implements the Gaussian-mixture EBM with periodontal biomarkers by tooth region, and we apply the same multi-study idea to the three NHANES cycles 2009--2014 (adults aged $\ge 30$, $n=10{,}621$). The maximum-likelihood sequence of eight events was: probing depth (PD) at molars, then clinical attachment level (CAL) at upper molars, lower molars, lower premolars, lower anterior teeth, PD at non-molars, CAL at upper premolars and upper anterior teeth. The CAL order was stable (identical when only CAL regions were modelled), but the position of the PD events moved between cycles and subgroups, in step with a fall in mean site PD across cycles (1.64, 1.48, 1.37~mm). The expected stage rose by 0.60 per decade of age and by 1.95 for current smoking. This is a cross-sectional population ordering, not observed within-person progression. Research and education use only.
+\end{abstract}
+
+\section{Background}
+Periodontitis is staged clinically from attachment loss, probing depth and tooth loss, but how attachment loss spreads across the dentition in a population is usually described only by prevalence tables. The EBM \citep{fonteijn2012,young2014} offers a data-driven alternative: each biomarker is modelled as a two-component mixture (normal, abnormal), a sequence of events defines stages, and the most likely sequence is the one that best explains the cross-sectional data. Wijeratne et al.\ \citep{wijeratne2021} added a multi-study check, fitting the model in independent cohorts and comparing the orderings; their later temporal EBM needs longitudinal data \citep{wijeratne2023}. A PubMed search on 8 December 2026 (\texttt{"event-based model" AND (periodontitis OR periodontal OR dental OR oral)}) found no periodontal application. We built an open implementation and applied it to public periodontal charts.
+
+\section{Methods}
+\textbf{Software.} \texttt{perioebm} (Python 3.10--3.12; NumPy, SciPy, pandas) provides: Gaussian mixtures per biomarker (by default the normal component is fixed at the control mean and SD and EM refines the abnormal component and its weight; free EM of both components is optional); the maximum-likelihood sequence by greedy ascent from random starts (checked against brute force in the tests); MCMC over pairwise swaps; bootstrap re-fits; stage posteriors per person; positional variance and Kendall $\tau$ between sequences; and a simulator for recovery studies. Missing biomarkers carry no information. Standard deviations are floored at 5\% of the pooled SD. A CLI offers \texttt{demo}, \texttt{fit} (any CSV with a \texttt{group} column) and \texttt{nhanes}. The test suite runs on GitHub Actions.
+
+\textbf{Data and biomarkers.} NHANES 2009--2010, 2011--2012 and 2013--2014 full-mouth periodontal examinations (CDC/NCHS \citep{nhanes}, public domain; downloaded by script, not redistributed). Adults aged $\ge 30$ with interdental CAL on at least two teeth: $n=10{,}621$. Biomarkers: mean interdental CAL in six regions (upper/lower molars, premolars, anterior teeth; third molars excluded), mean interdental PD at molars and at other teeth, and the number of missing teeth. Groups follow the CDC/AAP case definition \citep{eke2012}: controls = no periodontitis (5{,}179), patients = moderate or severe (4{,}955); 487 mild cases are staged but not used for fitting. The primary model has eight events (six CAL regions, two PD).
+
+\textbf{Analyses} (all in \texttt{experiments/run\_nhanes.py}, about 3 minutes on two CPU cores; every number below is in \texttt{results/*.json}): pooled sequence with MCMC; 100 bootstrap re-fits including the mixtures; 10-fold cross-validation; separate fits per cycle and cross-cycle staging (fit 2009--2012, stage 2013--2014); sensitivity analyses (CAL regions only, severe patients only, non-smokers without diabetes, controls under 50, plus missing teeth, free EM); associations of the expected stage with age, smoking, diabetes and sex (OLS with bootstrap CIs); and a simulation study (8 events, 20 replicates per cell, 100--3{,}000 patients, 1 or 2 SD effects, independent or correlated noise).
+
+\section{Results}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\linewidth]{../figures/positional_variance.png}\hfill
+\includegraphics[width=0.49\linewidth]{../figures/stage_by_age_smoking.png}
+\caption{Left: positional variance of the eight events over 100 bootstrap re-fits (rows ordered by the maximum-likelihood sequence). Right: mean expected stage by age band and smoking status.}
+\end{figure}
+
+\textbf{Sequence.} PD molar $\to$ CAL upper molar $\to$ CAL lower molar $\to$ CAL lower premolar $\to$ CAL lower anterior $\to$ PD non-molar $\to$ CAL upper premolar $\to$ CAL upper anterior. With the mixtures held fixed and 10{,}134 fitted people the likelihood was so peaked that MCMC accepted 0 of 30{,}000 swap proposals; we therefore report bootstrap uncertainty, which re-fits the mixtures.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Check & Result \\
+\midrule
+Bootstrap (100 re-fits) & 49\% identical to the ML sequence; mean Kendall $\tau$ 0.81 (min 0.57) \\
+ & upper premolar second to last in 99\%, upper anterior last in 100\% \\
+10-fold CV & fold vs full sequence: mean $\tau$ 0.79 (min 0.64); out-of-fold vs in-sample stage: \\
+ & Spearman 0.97, 86\% exact agreement \\
+Per cycle & $\tau$ to pooled: 2009--10 0.36, 2011--12 0.93, 2013--14 0.93 \\
+Fit 2009--12, stage 2013--14 & vs own 2013--14 fit: Spearman 0.89, 67\% exact, 84\% within one stage \\
+CAL regions only (6 events) & same order as the CAL events of the primary model ($\tau$ 1.0) \\
+\bottomrule
+\end{tabular}
+\caption{Uncertainty and consistency of the NHANES sequence.}
+\end{table}
+
+\textbf{What is stable and what is not.} The CAL part of the sequence (molars first, then lower premolars and lower anterior teeth, upper premolars and upper anterior teeth last) held in every check. The position of the PD events did not: PD molar was first and PD non-molar sixth in the pooled, 2011--12, 2013--14 and severe-only fits, both PD events came first in the non-smokers-without-diabetes and missing-teeth fits, and both came last in the 2009--10 fit, the 2009--12 training fit and the fit with controls under 50. PD changed across cycles in a way CAL did not: mean site PD 1.64, 1.48 and 1.37~mm (CAL 1.55, 1.79, 1.67~mm), and CDC/AAP mild cases 352, 99 and 36. We read the PD position as unresolved.
+
+\textbf{Staging.} As a consistency check (not independent validation, since CDC/AAP uses the same measurements and defined the groups), the Spearman correlation of stage with the CDC/AAP level was 0.78; mean expected stage was 0.87 (none), 1.71 (mild, not used for fitting), 5.20 (moderate) and 7.52 (severe). With measures not used in the fit, Spearman was 0.23 with age and 0.37 with the number of missing teeth. In an OLS model of the expected stage (0--8), each decade of age added 0.60 (95\% bootstrap CI 0.57--0.64), current smoking 1.95 (1.80--2.12), diabetes 0.76 (0.58--0.93) and male sex 1.08 (0.96--1.18). The expected stage piles up at 0 and 8 (5{,}289 and 2{,}308 people at those ML stages), so these coefficients are a coarse summary and describe associations only.
+
+\textbf{Simulation.} With a 2~SD effect, mean Kendall $\tau$ to the true sequence rose from 0.52 (100 patients; 17 of 20 fits succeeded) to 0.93 (3{,}000 patients), with exact recovery in 70\% of replicates at 3{,}000 patients; with a 1~SD effect $\tau$ was 0.41--0.58 even at 3{,}000 patients. The fixed-normal mixture beat free EM in 13 of 16 cells (2~SD, 3{,}000 patients, independent noise: 0.93 vs 0.64), which is why it is the default.
+
+\section{Comparison with the source paper}
+Wijeratne et al.\ \citep{wijeratne2021} studied a different disease (Huntington's disease, $N=532$ across three studies) with imaging and clinical markers, so we reproduce no number from their paper. We share the model family and the multi-study logic. Their main message, that orderings should be checked across independent cohorts, applies here: the CAL ordering replicated, but the PD events did not, and the pooled fit alone would have hidden this.
+
+\section{Limitations}
+The data are cross-sectional, so the sequence is a population ordering, not within-person change. The groups come from the CDC/AAP definition, which uses CAL and PD, so the model orders measurements that partly define the groups (403 of the 487 mild cases sit at stage 0 or 1). Regional means of integer-millimetre measurements are coarse, tooth loss removes the most affected teeth (mean missing teeth 7.7 in severe vs 3.2 in no periodontitis), neighbouring regions are not conditionally independent, and the analysis is unweighted and resamples persons rather than the NHANES design. Departures from the reference EBM (fixed normal component, SD floor, greedy starts) are listed in the README.
+
+\section{Availability}
+Code, tests, results files and figures: \url{https://github.com/Decadentry/perioebm} (MIT). Software DOI: \texttt{10.5281/zenodo.XXXXXXX} (added on release). This is an independent implementation, not affiliated with or endorsed by the authors of the cited papers. Research and education use only; not a medical device.
+
+\begin{thebibliography}{6}
+\bibitem{fonteijn2012} Fonteijn HM, Modat M, Clarkson MJ, et al. An event-based model for disease progression and its application in familial Alzheimer's disease and Huntington's disease. \emph{NeuroImage} 2012;60(3):1880--1889. doi:10.1016/j.neuroimage.2012.01.062
+\bibitem{young2014} Young AL, Oxtoby NP, Daga P, et al. A data-driven model of biomarker changes in sporadic Alzheimer's disease. \emph{Brain} 2014;137(9):2564--2577. doi:10.1093/brain/awu176
+\bibitem{wijeratne2021} Wijeratne PA, Johnson EB, Gregory S, et al. A multi-study model-based evaluation of the sequence of imaging and clinical biomarker changes in Huntington's disease. \emph{Front Big Data} 2021;4:662200. doi:10.3389/fdata.2021.662200
+\bibitem{wijeratne2023} Wijeratne PA, Eshaghi A, Scotton WJ, et al. The temporal event-based model: learning event timelines in progressive diseases. \emph{Imaging Neurosci} 2023;1. doi:10.1162/imag\_a\_00010
+\bibitem{eke2012} Eke PI, Page RC, Wei L, Thornton-Evans G, Genco RJ. Update of the case definitions for population-based surveillance of periodontitis. \emph{J Periodontol} 2012;83(12):1449--1454. doi:10.1902/jop.2012.110664
+\bibitem{nhanes} Centers for Disease Control and Prevention, National Center for Health Statistics. National Health and Nutrition Examination Survey data, 2009--2014. \url{https://www.cdc.gov/nchs/nhanes/}
+\end{thebibliography}
+\end{document}
