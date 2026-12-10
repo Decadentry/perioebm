@@ -153,6 +153,8 @@ Please cite NCHS and follow the NCHS data-use restrictions.
 
 ## How to cite
 
+Technical note (PDF, CC BY 4.0): [10.5281/zenodo.25073831](https://doi.org/10.5281/zenodo.25073831).
+
 See `CITATION.cff`. Software DOI: [10.5281/zenodo.25073786](https://doi.org/10.5281/zenodo.25073786) (v1.0.0; all versions: [10.5281/zenodo.25073785](https://doi.org/10.5281/zenodo.25073785)). Please also cite the source paper:
 
 Wijeratne PA, Johnson EB, Gregory S, Georgiou-Karistianis N, Paulsen JS, Scahill RI, Tabrizi SJ, Alexander DC.
