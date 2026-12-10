@@ -1,7 +1,7 @@
 # perioebm
 
 [![tests](https://github.com/Decadentry/perioebm/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/perioebm/actions/workflows/tests.yml)
-![DOI](https://img.shields.io/badge/DOI-to%20be%20added%20at%20the%20first%20Zenodo%20release-lightgrey)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073786.svg)](https://doi.org/10.5281/zenodo.25073786)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
 
@@ -153,7 +153,7 @@ Please cite NCHS and follow the NCHS data-use restrictions.
 
 ## How to cite
 
-See `CITATION.cff` (DOI added at the first Zenodo release). Please also cite the source paper:
+See `CITATION.cff`. Software DOI: [10.5281/zenodo.25073786](https://doi.org/10.5281/zenodo.25073786) (v1.0.0; all versions: [10.5281/zenodo.25073785](https://doi.org/10.5281/zenodo.25073785)). Please also cite the source paper:
 
 Wijeratne PA, Johnson EB, Gregory S, Georgiou-Karistianis N, Paulsen JS, Scahill RI, Tabrizi SJ, Alexander DC.
 A multi-study model-based evaluation of the sequence of imaging and clinical biomarker changes in Huntington's
